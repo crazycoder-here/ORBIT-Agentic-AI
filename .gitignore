@@ -1,0 +1,8 @@
+.env
+*.key
+*.pem
+__pycache__/
+.venv/
+*.zip
+registry_snapshot*.json
+notch_prefs.json

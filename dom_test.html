@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>ORBIT DOM Battery Test Page</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 30px; line-height: 1.6; }
+  h1#main-heading { margin-bottom: 20px; }
+  form#demo { max-width: 520px; }
+  label { display: block; margin: 14px 0 6px; font-weight: 600; }
+  input[type="text"], input[type="email"] { width: 300px; padding: 8px; font-size: 14px; }
+  .group { margin: 12px 0; }
+  button#save { margin-top: 18px; padding: 10px 20px; font-size: 14px; cursor: pointer; }
+  #result { margin-top: 16px; padding: 10px; border: 1px solid #ccc; min-height: 24px; font-weight: 700; }
+  a#deep-link { display: inline-block; margin-top: 26px; padding: 8px 14px; background: #0066cc; color: #fff; text-decoration: none; border-radius: 4px; }
+  .below-fold-spacer { height: 2200px; }
+  h2#deep-heading { margin-top: 10px; }
+</style>
+<h1 id="main-heading">ORBIT DOM Battery</h1>
+<form id="demo">
+  <label for="name">Name</label>
+  <input type="text" id="name" name="name" placeholder="Enter your name">
+
+  <label for="email">Email</label>
+  <input type="email" id="email" name="email" placeholder="name@example.com">
+
+  <div class="group">
+    <label><input type="checkbox" id="agree" name="agree"> I agree</label>
+  </div>
+  <div class="group">
+    <label><input type="radio" id="opt-a" name="option" value="a"> Option A</label>
+    <label style="margin-left:18px"><input type="radio" id="opt-b" name="option" value="b"> Option B</label>
+  </div>
+  <button type="button" id="save">Save</button>
+</form>
+<div id="result"></div>
+<a id="deep-link" href="#deep">Go to section below the fold</a>
+<div class="below-fold-spacer"></div>
+<h2 id="deep">Deep Section Reached</h2>
+<p id="deep-text">You scrolled below the fold and reached the deep section.</p>
+<script>
+  var resultEl = document.getElementById('result');
+  var nameEl = document.getElementById('name');
+  var saveBtn = document.getElementById('save');
+  function writeSaved() {
+    resultEl.textContent = 'Saved: ' + nameEl.value;
+  }
+  saveBtn.addEventListener('click', writeSaved);
+  nameEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); writeSaved(); }
+  });
+</script>
